@@ -42,9 +42,9 @@ claude plugin validate .
   - as marcações de skill "só usuário" batem entre o `SKILL.md` e o `policy` do `agents/openai.yaml`;
   - nenhum termo da lista proibida aparece no conteúdo nem nos caminhos dos arquivos.
 - A checagem não sabe se uma skill foi alterada em relação ao upstream: manter o estado certo no `UPSTREAM.md` depende de revisão.
-- **A lista proibida nunca é versionada**, porque o repo é público e ela traria justamente os nomes a esconder. No CI ela vem do secret `FORBIDDEN_TERMS`; localmente, do arquivo `.forbidden-terms` na raiz (ignorado pelo git). Um termo por linha, `#` para comentário. Sem lista, a checagem de termos é pulada com um aviso.
+- **A lista proibida nunca é versionada**, porque o repo é público e ela traria justamente os nomes a esconder. No CI ela vem do secret `FORBIDDEN_TERMS`; localmente, do arquivo `.forbidden-terms` na raiz (ignorado pelo git). Um termo por linha, `#` para comentário. Sem lista, a checagem de termos é pulada com um aviso, menos no push na `main`, onde lista vazia é erro. Se o `.forbidden-terms` estiver versionado, a checagem também dá erro.
 - PRs vindos de fork não recebem secrets, então neles a checagem de termos é pulada; ela roda de novo no push na `main`, depois do merge.
-- Ao apontar um termo, a checagem mostra só o arquivo, a linha e a posição do termo na lista, para o termo não aparecer no log público do CI.
+- Ao apontar um termo, a checagem mostra só o arquivo, a linha e a posição do termo na lista. Toda mensagem de erro passa por uma máscara que troca os termos por `***`, para nenhum termo aparecer no log público do CI.
 
 ## Fluxo de trabalho
 
