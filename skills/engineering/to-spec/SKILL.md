@@ -18,7 +18,7 @@ Check with the user that these seams match their expectations.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
-Write the spec in Brazilian Portuguese (PT-BR): keep the template's headings exactly as given, and replace the guidance under each heading with that section's content, written in PT-BR.
+Write the spec in Brazilian Portuguese (PT-BR): keep the template's headings and labels exactly as given, and replace the guidance in the template with the spec's content, written in PT-BR. Code, commands, paths and identifiers stay as they are.
 
 <spec-template>
 

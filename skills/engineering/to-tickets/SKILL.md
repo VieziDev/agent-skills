@@ -43,9 +43,9 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 Present the proposed breakdown as a numbered list. For each ticket, show:
 
-- **Title**: short descriptive name
-- **Blocked by**: which other tickets (if any) must complete first
-- **What it delivers**: the end-to-end behaviour this ticket makes work
+- **Título**: short descriptive name
+- **Bloqueado por**: which other tickets (if any) must complete first
+- **O que construir**: the end-to-end behaviour this ticket makes work
 
 Ask the user:
 
@@ -66,7 +66,7 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 Do NOT close or modify any parent issue.
 
-Write each ticket in Brazilian Portuguese (PT-BR): keep the template's headings and labels exactly as given, and replace the guidance in the template with the ticket's title and content, written in PT-BR.
+Write each ticket in Brazilian Portuguese (PT-BR): keep the template's headings and labels exactly as given, and replace the guidance in the template with the ticket's title and content, written in PT-BR. Code, commands, paths and identifiers stay as they are.
 
 <local-ticket-template>
 

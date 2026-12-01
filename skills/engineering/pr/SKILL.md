@@ -32,7 +32,7 @@ Use this template for writing the PR body:
 <optional: potential ramifications of merge>
 ```
 
-Write the PR body in Brazilian Portuguese (PT-BR): keep the template's headings and labels exactly as given, and write the prose in PT-BR. Code, commands, paths and identifiers stay as they are.
+Write the PR body in Brazilian Portuguese (PT-BR): keep the template's headings and labels exactly as given, and replace the placeholders in the template with the PR's content, written in PT-BR. Code, commands, paths and identifiers stay as they are.
 
 ## Sections
 
