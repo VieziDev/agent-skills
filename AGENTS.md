@@ -26,6 +26,20 @@ Este repo usa as próprias skills: trabalho novo segue o fluxo descrito em **Flu
 - Claude Code: `claude plugin marketplace add ~/Projects/agent-skills` e `claude plugin install viezi@viezi`. Depois de editar uma skill, `/plugin marketplace update viezi`.
 - Outros agentes: `scripts/link-skills.sh` cria symlinks das skills em `~/.claude/skills` e `~/.agents/skills`.
 
+## Checagem
+
+O CI (`.github/workflows/check.yml`) roda em todo PR e quebra se uma regra deste arquivo for violada. Antes de abrir um PR, rode localmente:
+
+```
+python3 -m unittest discover -s tests
+python3 scripts/check.py
+claude plugin validate .
+```
+
+- `scripts/check.py` confere: toda skill do `plugin.json` existe, tem `name` igual à pasta, está no README e no `UPSTREAM.md`; as marcações de skill "só usuário" batem entre o `SKILL.md` e o `agents/openai.yaml`; e nenhum termo da lista proibida aparece no repo.
+- **A lista proibida nunca é versionada**, porque o repo é público e ela traria justamente os nomes a esconder. No CI ela vem do secret `FORBIDDEN_TERMS`; localmente, do arquivo `.forbidden-terms` na raiz (ignorado pelo git). Um termo por linha, `#` para comentário. Sem lista, a checagem de termos é pulada com um aviso.
+- Ao apontar um termo, a checagem mostra só o arquivo, a linha e a posição do termo na lista, para o termo não aparecer no log público do CI.
+
 ## Fluxo de trabalho
 
 `grilling` / `grill-with-docs` → `to-spec` → `to-tickets` → `implement` (com `tdd`) → `pr` → `code-review`.

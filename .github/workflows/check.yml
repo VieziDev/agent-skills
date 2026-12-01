@@ -1,0 +1,26 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Testes do script de checagem
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Regras do repo
+        env:
+          FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
+        run: python3 scripts/check.py
+
+      - name: Validação do plugin
+        run: npx -y @anthropic-ai/claude-code@2.1.333 plugin validate .
