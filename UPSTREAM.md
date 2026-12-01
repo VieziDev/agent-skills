@@ -17,15 +17,15 @@ Este repo é um **subconjunto curado**, não um fork: só entram as skills que u
 | --- | --- | --- |
 | grill-with-docs | skills/engineering/grill-with-docs | sem alteração |
 | domain-modeling | skills/engineering/domain-modeling | sem alteração |
-| to-spec | skills/engineering/to-spec | alterada (1) |
-| to-tickets | skills/engineering/to-tickets | alterada (1) |
+| to-spec | skills/engineering/to-spec | alterada (1, 3) |
+| to-tickets | skills/engineering/to-tickets | alterada (1, 3) |
 | implement | skills/engineering/implement | sem alteração |
 | tdd | skills/engineering/tdd | sem alteração |
 | codebase-design | skills/engineering/codebase-design | sem alteração |
-| pr | skills/engineering/pr | sem alteração |
+| pr | skills/engineering/pr | alterada (3) |
 | code-review | skills/engineering/code-review | alterada (1) |
 | diagnosing-bugs | skills/engineering/diagnosing-bugs | sem alteração |
-| setup | skills/engineering/setup-matt-pocock-skills | renomeada e alterada (2) |
+| setup | skills/engineering/setup-matt-pocock-skills | renomeada e alterada (2, 3) |
 | grilling | skills/productivity/grilling | sem alteração |
 | grill-me | skills/productivity/grill-me | sem alteração |
 | handoff | skills/productivity/handoff | sem alteração |
@@ -41,3 +41,9 @@ Ficaram de fora: ask-matt, triage, wayfinder, improve-codebase-architecture, imp
    - seção "Wayfinding operations" removida dos templates de issue tracker (a skill wayfinder não está incluída);
    - a operação de bloqueio (dependência nativa), que estava dentro dessa seção, foi movida para "Conventions" nos templates do GitHub e do GitLab, porque o `to-tickets` usa;
    - `domain.md`: a menção a `/improve-codebase-architecture` foi removida.
+3. **Saídas em PT-BR** em to-spec, to-tickets, pr e setup: o que essas skills produzem (spec, ticket, corpo de PR) é lido por quem usa o repo em português. As instruções continuam em inglês. Fora dos templates, mudaram só os trechos que citam os rótulos de saída, para baterem com os templates: os subtítulos da seção "Sections" do pr, o texto sobre a porta do pr (que agora cita "de mão única" e "de mão dupla") e os rótulos dos passos 4 e 5 do to-tickets.
+   - to-spec: títulos da spec em PT-BR (Problema, Solução, Histórias de usuário, Decisões de implementação, Decisões de teste, Fora do escopo, Notas) e histórias no formato "Como <ator>, quero <funcionalidade>, para que <benefício>";
+   - to-tickets: títulos do ticket em PT-BR, na issue e no arquivo local (Pai, O que construir, Critérios de aceite, Bloqueado por), e "Nenhum (pode começar já)" para ticket sem bloqueio; o template do arquivo local ganhou os campos Pai e Critérios de aceite, que o upstream não tem; no arquivo local, o rótulo `Status` ficou como está, porque o valor é uma label de triagem;
+   - pr: títulos do corpo em PT-BR (Resumo, Evidência, Risco do merge, com Antes/Depois, Porta e Raio de impacto);
+   - setup: nos templates de issue tracker do GitHub e do GitLab, a linha de bloqueio usada quando não há dependência nativa virou `Bloqueado por: #<n>, #<n>`, e no do GitHub a linha usada quando não há sub-issue virou `Parte de #<pai>`, para baterem com o ticket do to-tickets;
+   - em to-spec, to-tickets e pr, uma mesma instrução pede o conteúdo em PT-BR, mantendo títulos e rótulos exatamente como no template e código, comandos e caminhos como estão. O setup não ganhou essa instrução: ele só escreve a configuração do repo, não uma saída para leitura.

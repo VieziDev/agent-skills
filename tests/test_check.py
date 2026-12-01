@@ -33,6 +33,30 @@ def make_repo(root: Path) -> None:
           "| alpha | x | sem alteração |\n| beta | x | alterada |\n")
 
 
+def add_skill(root: Path, path: str, body: str) -> None:
+    """Publica uma skill no repo de teste: SKILL.md, plugin.json, README e UPSTREAM.md."""
+    name = Path(path).name
+    write(root, f"{path}/SKILL.md", f"---\nname: {name}\ndescription: x\n---\n{body}")
+    manifest = json.loads((root / ".claude-plugin/plugin.json").read_text())
+    manifest["skills"].append(f"./{path}")
+    write(root, ".claude-plugin/plugin.json", json.dumps(manifest))
+    write(root, "README.md", (root / "README.md").read_text() + f"- [{name}]({path}/SKILL.md)\n")
+    write(root, "UPSTREAM.md", (root / "UPSTREAM.md").read_text() + f"| {name} | x | alterada |\n")
+
+
+SPEC_PT = ("## Problema\n## Solução\n## Histórias de usuário\n"
+           "1. Como <ator>, quero <funcionalidade>, para que <benefício>\n"
+           "## Decisões de implementação\n## Decisões de teste\n## Fora do escopo\n## Notas\n")
+
+
+TICKETS_PT = ("**Pai:** x\n**O que construir:** x\n**Bloqueado por:** x\n**Critérios de aceite:**\n"
+              "## Pai\n## O que construir\n## Critérios de aceite\n## Bloqueado por\n")
+
+
+PR_PT = ("## Resumo\n## Evidência\n- **Antes:** x\n  **Depois:** x\n## Risco do merge\n"
+         "**Porta:** x\n**Raio de impacto:** x\n")
+
+
 def git_add_all(root: Path) -> None:
     if not (root / ".git").exists():
         subprocess.run(["git", "init", "-q", str(root)], check=True)
@@ -209,6 +233,37 @@ class CheckTest(unittest.TestCase):
         write(self.root, "docs/notas.md", "acme\n")
         r = run(self.root, terms="acme, corp\n")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_template_de_spec_com_titulo_em_ingles_falha(self):
+        add_skill(self.root, "skills/engineering/to-spec",
+                  SPEC_PT.replace("## Problema", "## Problem Statement"))
+        r = run(self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("skills/engineering/to-spec/SKILL.md", r.stdout)
+        self.assertIn("## Problema", r.stdout)
+
+    def test_template_de_ticket_com_titulo_em_ingles_falha(self):
+        add_skill(self.root, "skills/engineering/to-tickets",
+                  TICKETS_PT.replace("## Bloqueado por", "## Blocked by"))
+        r = run(self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("skills/engineering/to-tickets/SKILL.md", r.stdout)
+        self.assertIn("## Bloqueado por", r.stdout)
+
+    def test_template_de_pr_com_titulo_em_ingles_falha(self):
+        add_skill(self.root, "skills/engineering/pr", PR_PT.replace("## Risco do merge", "## Merge Danger"))
+        r = run(self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("skills/engineering/pr/SKILL.md", r.stdout)
+        self.assertIn("## Risco do merge", r.stdout)
+
+    def test_fallback_de_bloqueio_em_ingles_no_setup_falha(self):
+        write(self.root, "skills/engineering/setup/issue-tracker-github.md",
+              "fall back to a `Blocked by: #<n>, #<n>` line; put `Parte de #<pai>` at the top\n")
+        r = run(self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("skills/engineering/setup/issue-tracker-github.md", r.stdout)
+        self.assertIn("Bloqueado por: #<n>, #<n>", r.stdout)
 
     def test_upstream_so_conta_a_tabela_de_skills(self):
         write(self.root, "UPSTREAM.md",

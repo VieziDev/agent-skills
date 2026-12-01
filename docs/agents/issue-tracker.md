@@ -8,7 +8,7 @@ As issues e specs deste repo ficam nas GitHub Issues de `VieziDev/agent-skills`.
 - **Ler issue**: `gh issue view <n> --json number,title,body,labels,comments`.
 - **Listar issues**: `gh issue list --state open --json number,title,body,labels,comments` com os filtros `--label` e `--state` adequados.
 - **Sub-issue**: `gh issue create --parent <pai> ...`, ou `gh issue edit <pai> --add-sub-issue <filho>` depois.
-- **Bloqueio**: dependência nativa do GitHub: `gh api --method POST repos/VieziDev/agent-skills/issues/<filho>/dependencies/blocked_by -F issue_id=<id-do-bloqueador>`, onde o id é o **database id** (`gh api repos/VieziDev/agent-skills/issues/<n> --jq .id`). Sem dependências disponíveis, use a linha `Blocked by: #<n>, #<n>` no topo do corpo.
+- **Bloqueio**: dependência nativa do GitHub: `gh api --method POST repos/VieziDev/agent-skills/issues/<filho>/dependencies/blocked_by -F issue_id=<id-do-bloqueador>`, onde o id é o **database id** (`gh api repos/VieziDev/agent-skills/issues/<n> --jq .id`). Sem dependências disponíveis, use a linha `Bloqueado por: #<n>, #<n>` no topo do corpo.
 - **Comentar**: `gh issue comment <n> --body "..."`.
 - **Labels**: `gh issue edit <n> --add-label "..."` / `--remove-label "..."`.
 - **Fechar**: `gh issue close <n> --comment "..."`.
