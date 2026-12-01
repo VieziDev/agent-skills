@@ -29,10 +29,18 @@ def make_repo(root: Path) -> None:
           "interface:\n  display_name: \"Beta\"\npolicy:\n  allow_implicit_invocation: false\n")
     write(root, "README.md",
           "- [alpha](skills/eng/alpha/SKILL.md)\n- [beta](skills/eng/beta/SKILL.md)\n")
-    write(root, "UPSTREAM.md", "| alpha | x | sem alteração |\n| beta | x | alterada |\n")
+    write(root, "UPSTREAM.md", "## Skills incluídas\n\n| Skill | Caminho | Estado |\n| --- | --- | --- |\n"
+          "| alpha | x | sem alteração |\n| beta | x | alterada |\n")
+
+
+def git_add_all(root: Path) -> None:
+    if not (root / ".git").exists():
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(["git", "-C", str(root), "add", "-A"], check=True)
 
 
 def run(root: Path, terms: str | None = "acme-corp\n"):
+    git_add_all(root)
     env = {k: v for k, v in os.environ.items() if k != "FORBIDDEN_TERMS"}
     if terms is not None:
         env["FORBIDDEN_TERMS"] = terms
@@ -93,7 +101,7 @@ class CheckTest(unittest.TestCase):
         self.assertIn("disable-model-invocation", r.stdout)
 
     def test_skill_fora_do_upstream_md_falha(self):
-        write(self.root, "UPSTREAM.md", "| alpha | x | sem alteração |\n")
+        write(self.root, "UPSTREAM.md", "## Skills incluídas\n\n| alpha | x | sem alteração |\n")
         r = run(self.root)
         self.assertEqual(r.returncode, 1)
         self.assertIn("beta", r.stdout)
@@ -118,6 +126,55 @@ class CheckTest(unittest.TestCase):
         r = run(self.root, terms=None)
         self.assertEqual(r.returncode, 1)
         self.assertIn("docs/notas.md:1", r.stdout)
+
+    def test_arquivo_fora_do_git_nao_e_verificado(self):
+        write(self.root, ".gitignore", "rascunho/\n")
+        write(self.root, "rascunho/notas.md", "feito para a ACME-Corp\n")
+        r = run(self.root)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_termo_no_caminho_falha_e_aparece_mascarado(self):
+        write(self.root, "docs/acme-corp/notas.md", "nada aqui\nnem aqui\nACME-Corp\n")
+        r = run(self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("docs/***/notas.md", r.stdout)
+        self.assertIn("docs/***/notas.md:3", r.stdout)
+        self.assertNotIn("acme", (r.stdout + r.stderr).lower())
+
+    def test_skill_fora_do_manifesto_falha(self):
+        write(self.root, "skills/eng/gama/SKILL.md", "---\nname: gama\ndescription: g\n---\n")
+        r = run(self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("gama", r.stdout)
+        self.assertIn("plugin.json", r.stdout)
+
+    def test_aspas_simples_e_comentarios_sao_aceitos(self):
+        write(self.root, "skills/eng/beta/SKILL.md",
+              "---\nname: 'beta'\ndescription: b\ndisable-model-invocation: true # só usuário\n---\n")
+        write(self.root, "skills/eng/beta/agents/openai.yaml",
+              "policy:\n  allow_implicit_invocation: \"false\" # só usuário\n")
+        r = run(self.root)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_marcacao_fora_de_policy_nao_conta(self):
+        write(self.root, "skills/eng/beta/agents/openai.yaml",
+              "interface:\n  allow_implicit_invocation: false\n")
+        r = run(self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("beta", r.stdout)
+
+    def test_lista_e_um_termo_por_linha(self):
+        write(self.root, "docs/notas.md", "acme\n")
+        r = run(self.root, terms="acme, corp\n")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_upstream_so_conta_a_tabela_de_skills(self):
+        write(self.root, "UPSTREAM.md",
+              "## Skills incluídas\n\n| Skill | Caminho | Estado |\n| --- | --- | --- |\n"
+              "| alpha | x | sem alteração |\n\n## Outra tabela\n\n| beta | qualquer |\n")
+        r = run(self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("beta", r.stdout)
 
 
 if __name__ == "__main__":

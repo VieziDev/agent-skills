@@ -11,7 +11,7 @@ Este repo usa as próprias skills: trabalho novo segue o fluxo descrito em **Flu
 - **Idioma.** O corpo das skills fica em inglês (facilita comparar com o upstream). Templates de saída que a skill produz (spec, ticket, PR) ficam em PT-BR. Docs do repo, issues, PRs e descrições de commit ficam em PT-BR.
 - **Estrutura espelha o upstream.** Os buckets `skills/engineering/` e `skills/productivity/` mantêm os mesmos caminhos do mattpocock/skills, para que a comparação com o upstream seja direta.
 - **Toda skill publicada** aparece no array `skills` de `.claude-plugin/plugin.json` e na lista do `README.md`. Depois de mexer em qualquer manifesto, rode `claude plugin validate .` e confira que passa. O aviso de que o `CLAUDE.md` da raiz não é carregado como contexto do plugin é esperado: ele existe para quem desenvolve este repo, não para quem instala o plugin.
-- **Toda alteração em skill vinda do upstream** é registrada em `UPSTREAM.md` (o que mudou e por quê).
+- **Toda skill publicada tem uma linha** na tabela "Skills incluídas" do `UPSTREAM.md`, com o estado em relação ao upstream (sem alteração, alterada, ou não vem do upstream). Toda alteração em skill vinda do upstream é descrita na seção de alterações (o que mudou e por quê).
 - **Skill invocada só pelo usuário** leva `disable-model-invocation: true` no frontmatter e `policy.allow_implicit_invocation: false` em `agents/openai.yaml`.
 
 ## Versão e release
@@ -28,7 +28,7 @@ Este repo usa as próprias skills: trabalho novo segue o fluxo descrito em **Flu
 
 ## Checagem
 
-O CI (`.github/workflows/check.yml`) roda em todo PR e quebra se uma regra deste arquivo for violada. Antes de abrir um PR, rode localmente:
+O CI (`.github/workflows/check.yml`) roda em todo PR e em todo push na `main`, e quebra quando uma das regras verificáveis abaixo é violada. Idioma, Conventional Commits e as demais regras deste arquivo continuam valendo, mas dependem de revisão. Antes de abrir um PR, rode localmente:
 
 ```
 python3 -m unittest discover -s tests
@@ -36,8 +36,14 @@ python3 scripts/check.py
 claude plugin validate .
 ```
 
-- `scripts/check.py` confere: toda skill do `plugin.json` existe, tem `name` igual à pasta, está no README e no `UPSTREAM.md`; as marcações de skill "só usuário" batem entre o `SKILL.md` e o `agents/openai.yaml`; e nenhum termo da lista proibida aparece no repo.
+- `scripts/check.py` olha só os arquivos rastreados pelo git e confere:
+  - toda skill do `plugin.json` existe, tem `name` igual à pasta, está no README e tem linha no `UPSTREAM.md`;
+  - todo `SKILL.md` em `skills/` está no `plugin.json`;
+  - as marcações de skill "só usuário" batem entre o `SKILL.md` e o `policy` do `agents/openai.yaml`;
+  - nenhum termo da lista proibida aparece no conteúdo nem nos caminhos dos arquivos.
+- A checagem não sabe se uma skill foi alterada em relação ao upstream: manter o estado certo no `UPSTREAM.md` depende de revisão.
 - **A lista proibida nunca é versionada**, porque o repo é público e ela traria justamente os nomes a esconder. No CI ela vem do secret `FORBIDDEN_TERMS`; localmente, do arquivo `.forbidden-terms` na raiz (ignorado pelo git). Um termo por linha, `#` para comentário. Sem lista, a checagem de termos é pulada com um aviso.
+- PRs vindos de fork não recebem secrets, então neles a checagem de termos é pulada; ela roda de novo no push na `main`, depois do merge.
 - Ao apontar um termo, a checagem mostra só o arquivo, a linha e a posição do termo na lista, para o termo não aparecer no log público do CI.
 
 ## Fluxo de trabalho
