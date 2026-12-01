@@ -89,7 +89,7 @@ def manifest_paths(root: Path) -> list[str]:
 def tracked_files(root: Path) -> list[str]:
     out = subprocess.run(["git", "-C", str(root), "ls-files", "-z"],
                          capture_output=True, text=True, check=True).stdout
-    return [f for f in out.split("\0") if f and f != TERMS_FILE]
+    return [f for f in out.split("\0") if f]
 
 
 def check_manifest(skills: list[Skill], files: list[str]) -> list[str]:
@@ -158,7 +158,9 @@ def forbidden_terms(root: Path) -> list[str]:
 
 
 def mask(text: str, terms: list[str]) -> str:
-    for term in terms:
+    # Do mais longo para o mais curto: um termo contido em outro não pode
+    # mascarar só parte do maior e deixar o resto à mostra.
+    for term in sorted(terms, key=len, reverse=True):
         text = re.sub(re.escape(term), MASK, text, flags=re.IGNORECASE)
     return text
 
@@ -186,16 +188,22 @@ def check_forbidden(root: Path, files: list[str], terms: list[str]) -> list[str]
 def main(argv: list[str]) -> int:
     root = Path(argv[1]) if len(argv) > 1 else Path(__file__).resolve().parent.parent
     files = tracked_files(root)
+    errors = []
+    if TERMS_FILE in files:
+        errors.append(f"{TERMS_FILE} está versionado; a lista de termos proibidos nunca entra no git")
+        files = [f for f in files if f != TERMS_FILE]
     skills = [load_skill(root, path) for path in manifest_paths(root)]
     terms = forbidden_terms(root)
     if not terms:
         print(f"aviso: lista de termos proibidos vazia; defina FORBIDDEN_TERMS ou crie {TERMS_FILE}. "
               "A checagem de termos foi pulada.")
-    errors = (check_manifest(skills, files) + check_readme(root, skills)
-              + check_user_only(skills) + check_upstream(root, skills)
-              + check_forbidden(root, files, terms))
+    errors += (check_manifest(skills, files) + check_readme(root, skills)
+               + check_user_only(skills) + check_upstream(root, skills)
+               + check_forbidden(root, files, terms))
+    # Toda mensagem passa pela máscara: caminhos e nomes de skill também podem
+    # trazer um termo, e o log do CI é público.
     for error in errors:
-        print(f"erro: {error}")
+        print(f"erro: {mask(error, terms)}")
     return 1 if errors else 0
 
 

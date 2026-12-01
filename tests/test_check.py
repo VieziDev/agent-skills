@@ -121,11 +121,41 @@ class CheckTest(unittest.TestCase):
         self.assertIn("aviso", (r.stdout + r.stderr).lower())
 
     def test_lista_de_termos_em_arquivo_local(self):
+        write(self.root, ".gitignore", ".forbidden-terms\n")
         write(self.root, ".forbidden-terms", "# comentário\nacme-corp\n")
         write(self.root, "docs/notas.md", "feito para a ACME-Corp\n")
         r = run(self.root, terms=None)
         self.assertEqual(r.returncode, 1)
         self.assertIn("docs/notas.md:1", r.stdout)
+        self.assertNotIn("versionado", r.stdout)
+
+    def test_lista_de_termos_versionada_falha_sem_vazar_o_termo(self):
+        write(self.root, ".forbidden-terms", "acme-corp\n")
+        r = run(self.root, terms=None)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn(".forbidden-terms", r.stdout)
+        self.assertIn("versionado", r.stdout)
+        self.assertNotIn("acme", (r.stdout + r.stderr).lower())
+
+    def test_termo_no_nome_de_skill_aparece_mascarado_em_todo_erro(self):
+        write(self.root, "skills/eng/acme-corp-x/SKILL.md", "---\nname: acme-corp-y\ndescription: g\n---\n")
+        write(self.root, ".claude-plugin/plugin.json", json.dumps({
+            "name": "x",
+            "skills": ["./skills/eng/alpha", "./skills/eng/beta", "./skills/eng/acme-corp-x"],
+        }))
+        r = run(self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("skills/eng/***-x", r.stdout)
+        self.assertIn("README", r.stdout)
+        self.assertIn("UPSTREAM.md", r.stdout)
+        self.assertNotIn("acme", (r.stdout + r.stderr).lower())
+
+    def test_termo_contido_em_outro_e_mascarado_por_inteiro(self):
+        write(self.root, "docs/acme-secreto/notas.md", "nada aqui\n")
+        r = run(self.root, terms="acme\nacme-secreto\n")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("docs/***/notas.md", r.stdout)
+        self.assertNotIn("secreto", (r.stdout + r.stderr).lower())
 
     def test_arquivo_fora_do_git_nao_e_verificado(self):
         write(self.root, ".gitignore", "rascunho/\n")
