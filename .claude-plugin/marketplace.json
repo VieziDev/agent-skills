@@ -1,0 +1,16 @@
+{
+  "name": "viezi",
+  "owner": {
+    "name": "VieziDev",
+    "url": "https://github.com/VieziDev"
+  },
+  "description": "Marketplace pessoal com o plugin viezi.",
+  "plugins": [
+    {
+      "name": "viezi",
+      "source": "./",
+      "description": "Skills de engenharia curadas a partir de mattpocock/skills.",
+      "category": "engineering"
+    }
+  ]
+}

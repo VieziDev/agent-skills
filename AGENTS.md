@@ -1,0 +1,45 @@
+# agent-skills
+
+Skills de engenharia para agentes de código, curadas a partir de [mattpocock/skills](https://github.com/mattpocock/skills). Este repo é ao mesmo tempo o marketplace e o plugin `viezi` do Claude Code, e uma fonte de skills no padrão Agent Skills para outros agentes (Codex, Cursor, Gemini CLI etc.).
+
+Este repo usa as próprias skills: trabalho novo segue o fluxo descrito em **Fluxo de trabalho** abaixo.
+
+## Regras
+
+- **Nada específico de projeto ou empresa nas skills.** A skill descreve o mecanismo; a configuração de cada projeto (issue tracker, task tracker, status, listas, docs de domínio) fica em `docs/agents/` do repo que consome as skills. Se uma skill precisa de um dado de projeto, ela lê esse arquivo, e se o arquivo não existir ela segue sem ele.
+- **Portável entre agentes.** Toda skill segue o padrão Agent Skills (`skills/<bucket>/<nome>/SKILL.md`). Pode usar recurso exclusivo do Claude Code ou um MCP, mas precisa degradar bem sem ele (por exemplo: sem o MCP do ClickUp, imprimir o link e o status que a pessoa deve aplicar à mão).
+- **Idioma.** O corpo das skills fica em inglês (facilita comparar com o upstream). Templates de saída que a skill produz (spec, ticket, PR) ficam em PT-BR. Docs do repo, issues, PRs e descrições de commit ficam em PT-BR.
+- **Estrutura espelha o upstream.** Os buckets `skills/engineering/` e `skills/productivity/` mantêm os mesmos caminhos do mattpocock/skills, para que a comparação com o upstream seja direta.
+- **Toda skill publicada** aparece no array `skills` de `.claude-plugin/plugin.json` e na lista do `README.md`. Depois de mexer em qualquer manifesto, rode `claude plugin validate .` e confira que passa. O aviso de que o `CLAUDE.md` da raiz não é carregado como contexto do plugin é esperado: ele existe para quem desenvolve este repo, não para quem instala o plugin.
+- **Toda alteração em skill vinda do upstream** é registrada em `UPSTREAM.md` (o que mudou e por quê).
+- **Skill invocada só pelo usuário** leva `disable-model-invocation: true` no frontmatter e `policy.allow_implicit_invocation: false` em `agents/openai.yaml`.
+
+## Versão e release
+
+- Commits seguem Conventional Commits: o tipo em inglês (`feat`, `fix`, `docs`, `refactor`, `chore`...), a descrição em PT-BR.
+- O release-please mantém um PR de release aberto a cada merge na `main`. Mergear esse PR gera a tag `vX.Y.Z`, a release no GitHub, o `CHANGELOG.md` e atualiza o `version` do `plugin.json`.
+- **Nunca edite a versão à mão.** Para forçar uma versão, use o rodapé `Release-As: X.Y.Z` no commit.
+- Projetos que consomem o plugin fixam uma tag (`ref`) no `.claude/settings.json` deles. Uma mudança só chega neles quando o projeto sobe o `ref` por PR.
+
+## Desenvolvimento local
+
+- Claude Code: `claude plugin marketplace add ~/Projects/agent-skills` e `claude plugin install viezi@viezi`. Depois de editar uma skill, `/plugin marketplace update viezi`.
+- Outros agentes: `scripts/link-skills.sh` cria symlinks das skills em `~/.claude/skills` e `~/.agents/skills`.
+
+## Fluxo de trabalho
+
+`grilling` / `grill-with-docs` → `to-spec` → `to-tickets` → `implement` (com `tdd`) → `pr` → `code-review`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues no GitHub, em `VieziDev/agent-skills`. Veja `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+As cinco labels padrão, sem alteração. Veja `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` e `docs/adr/` na raiz. Veja `docs/agents/domain.md`.

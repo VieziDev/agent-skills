@@ -1,0 +1,43 @@
+# Upstream
+
+Origem: [mattpocock/skills](https://github.com/mattpocock/skills), versão **1.3.1** (plugin `mattpocock-skills` do marketplace `claude-plugins-official`), copiada em 2026-12-01. Licença MIT; o aviso original está em `LICENSE`.
+
+Este repo é um **subconjunto curado**, não um fork: só entram as skills que uso, e os caminhos (`skills/<bucket>/<nome>/`) espelham o upstream para facilitar a comparação.
+
+## Como atualizar a partir do upstream
+
+1. Clone ou atualize o upstream num diretório à parte.
+2. Para cada skill da tabela abaixo, `diff -ru <upstream>/skills/<bucket>/<nome> skills/<bucket>/<nome>`.
+3. Traga à mão o que interessar, preservando as alterações listadas aqui.
+4. Atualize a versão de origem no topo deste arquivo.
+
+## Skills incluídas
+
+| Skill | Caminho no upstream | Estado |
+| --- | --- | --- |
+| grill-with-docs | skills/engineering/grill-with-docs | sem alteração |
+| domain-modeling | skills/engineering/domain-modeling | sem alteração |
+| to-spec | skills/engineering/to-spec | alterada (1) |
+| to-tickets | skills/engineering/to-tickets | alterada (1) |
+| implement | skills/engineering/implement | sem alteração |
+| tdd | skills/engineering/tdd | sem alteração |
+| codebase-design | skills/engineering/codebase-design | sem alteração |
+| pr | skills/engineering/pr | sem alteração |
+| code-review | skills/engineering/code-review | alterada (1) |
+| diagnosing-bugs | skills/engineering/diagnosing-bugs | sem alteração |
+| setup | skills/engineering/setup-matt-pocock-skills | renomeada e alterada (2) |
+| grilling | skills/productivity/grilling | sem alteração |
+| grill-me | skills/productivity/grill-me | sem alteração |
+| handoff | skills/productivity/handoff | sem alteração |
+| writing-for-agents | skills/productivity/writing-for-agents | sem alteração |
+
+Ficaram de fora: ask-matt, triage, wayfinder, improve-codebase-architecture, implement-spec, prototype, research, retro, wizard, teach, to-questionnaire, wait-what e os buckets misc, in-progress e deprecated.
+
+## Alterações
+
+1. **Referência ao setup**: `/setup-matt-pocock-skills` virou "the `setup` skill (`/viezi:setup` in Claude Code)" em to-spec, to-tickets e code-review.
+2. **setup**:
+   - pasta e `name` renomeados para `setup`; `display_name` em `agents/openai.yaml` virou "Setup";
+   - seção "Wayfinding operations" removida dos templates de issue tracker (a skill wayfinder não está incluída);
+   - a operação de bloqueio (dependência nativa), que estava dentro dessa seção, foi movida para "Conventions" nos templates do GitHub e do GitLab, porque o `to-tickets` usa;
+   - `domain.md`: a menção a `/improve-codebase-architecture` foi removida.

@@ -1,0 +1,29 @@
+{
+  "name": "viezi",
+  "version": "0.0.0",
+  "description": "Skills de engenharia curadas a partir de mattpocock/skills: grilling, spec e tickets, TDD, PR, code review e modelagem de domínio.",
+  "author": {
+    "name": "VieziDev",
+    "url": "https://github.com/VieziDev"
+  },
+  "repository": "https://github.com/VieziDev/agent-skills",
+  "license": "MIT",
+  "keywords": ["engineering", "skills", "tdd", "code-review", "grilling", "spec"],
+  "skills": [
+    "./skills/engineering/grill-with-docs",
+    "./skills/engineering/domain-modeling",
+    "./skills/engineering/to-spec",
+    "./skills/engineering/to-tickets",
+    "./skills/engineering/implement",
+    "./skills/engineering/tdd",
+    "./skills/engineering/codebase-design",
+    "./skills/engineering/pr",
+    "./skills/engineering/code-review",
+    "./skills/engineering/diagnosing-bugs",
+    "./skills/engineering/setup",
+    "./skills/productivity/grilling",
+    "./skills/productivity/grill-me",
+    "./skills/productivity/handoff",
+    "./skills/productivity/writing-for-agents"
+  ]
+}
