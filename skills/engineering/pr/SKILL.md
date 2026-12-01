@@ -12,31 +12,33 @@ metadata:
 Use this template for writing the PR body:
 
 ```markdown
-## Summary
+## Resumo
 
 <diagram, diff-sketch, or tree>
 
-## Evidence
+## Evidência
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+- **Antes:** <screenshot/output/failing test run>
+  **Depois:** <screenshot/output/passing test run>
 
-## Merge Danger
+## Risco do merge
 
-**Door:** <one-way or two-way>
+**Porta:** <de mão única or de mão dupla>
 
 <optional: description>
 
-**Blast Radius:** <one-word description>
+**Raio de impacto:** <one-word description>
 
 <optional: potential ramifications of merge>
 ```
+
+Write the PR body in Brazilian Portuguese (PT-BR): keep the template's headings and labels exactly as given, and write the prose in PT-BR. Code, commands, paths and identifiers stay as they are.
 
 ## Sections
 
 Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
 
-### Summary
+### Resumo
 
 Pick the smallest view that makes the key point clear.
 
@@ -155,7 +157,7 @@ Place each visual next to the short text it supports. Keep only the calls, files
 
 You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
 
-### Evidence
+### Evidência
 
 Concrete evidence that the change works. Show a before and after.
 
@@ -163,8 +165,8 @@ Screenshots are S-tier - when the environment is set up for it and the change is
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 
-### Merge Danger
+### Risco do merge
 
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
+Describe whether it's a one-way door ("de mão única") or a two-way door ("de mão dupla"). You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
 
 The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
