@@ -41,8 +41,8 @@ Ficaram de fora: ask-matt, triage, wayfinder, improve-codebase-architecture, imp
    - seção "Wayfinding operations" removida dos templates de issue tracker (a skill wayfinder não está incluída);
    - a operação de bloqueio (dependência nativa), que estava dentro dessa seção, foi movida para "Conventions" nos templates do GitHub e do GitLab, porque o `to-tickets` usa;
    - `domain.md`: a menção a `/improve-codebase-architecture` foi removida.
-3. **Saídas em PT-BR** em to-spec, to-tickets e pr: o que essas skills produzem (spec, ticket, corpo de PR) é lido por quem usa o repo em português. As instruções continuam em inglês; só os templates de saída mudaram.
+3. **Saídas em PT-BR** em to-spec, to-tickets e pr: o que essas skills produzem (spec, ticket, corpo de PR) é lido por quem usa o repo em português. As instruções continuam em inglês. Fora dos templates, só mudaram as referências aos títulos (os subtítulos da seção "Sections" do pr e o "Bloqueado por" do passo 5 do to-tickets), para baterem com os templates.
    - to-spec: títulos da spec em PT-BR (Problema, Solução, Histórias de usuário, Decisões de implementação, Decisões de teste, Fora do escopo, Notas) e histórias no formato "Como <ator>, quero <funcionalidade>, para que <benefício>";
-   - to-tickets: títulos do ticket em PT-BR, na issue e no arquivo local (Pai, O que construir, Critérios de aceite, Bloqueado por), e "Nenhum (pode começar já)" para ticket sem bloqueio;
+   - to-tickets: títulos do ticket em PT-BR, na issue e no arquivo local (Pai, O que construir, Critérios de aceite, Bloqueado por), e "Nenhum (pode começar já)" para ticket sem bloqueio; no arquivo local, o rótulo `Status` ficou como está, porque o valor é uma label de triagem;
    - pr: títulos do corpo em PT-BR (Resumo, Evidência, Risco do merge, com Antes/Depois, Porta e Raio de impacto);
    - nas três, uma instrução pede o conteúdo em PT-BR, mantendo os títulos exatamente como no template.

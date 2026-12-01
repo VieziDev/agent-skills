@@ -23,7 +23,7 @@ Use this template for writing the PR body:
 
 ## Risco do merge
 
-**Porta:** <de mão única or de mão dupla>
+**Porta:** <de mão única ou de mão dupla>
 
 <optional: description>
 

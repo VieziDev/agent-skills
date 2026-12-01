@@ -66,7 +66,7 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 Do NOT close or modify any parent issue.
 
-Write each ticket in Brazilian Portuguese (PT-BR): keep the template's headings and labels exactly as given, and write the title and every section's content in PT-BR. The guidance in each template is for you, not part of the output.
+Write each ticket in Brazilian Portuguese (PT-BR): keep the template's headings and labels exactly as given, and replace the guidance in the template with the ticket's title and content, written in PT-BR.
 
 <local-ticket-template>
 
