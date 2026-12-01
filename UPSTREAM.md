@@ -25,7 +25,7 @@ Este repo é um **subconjunto curado**, não um fork: só entram as skills que u
 | pr | skills/engineering/pr | alterada (3) |
 | code-review | skills/engineering/code-review | alterada (1) |
 | diagnosing-bugs | skills/engineering/diagnosing-bugs | sem alteração |
-| setup | skills/engineering/setup-matt-pocock-skills | renomeada e alterada (2) |
+| setup | skills/engineering/setup-matt-pocock-skills | renomeada e alterada (2, 3) |
 | grilling | skills/productivity/grilling | sem alteração |
 | grill-me | skills/productivity/grill-me | sem alteração |
 | handoff | skills/productivity/handoff | sem alteração |
@@ -41,8 +41,9 @@ Ficaram de fora: ask-matt, triage, wayfinder, improve-codebase-architecture, imp
    - seção "Wayfinding operations" removida dos templates de issue tracker (a skill wayfinder não está incluída);
    - a operação de bloqueio (dependência nativa), que estava dentro dessa seção, foi movida para "Conventions" nos templates do GitHub e do GitLab, porque o `to-tickets` usa;
    - `domain.md`: a menção a `/improve-codebase-architecture` foi removida.
-3. **Saídas em PT-BR** em to-spec, to-tickets e pr: o que essas skills produzem (spec, ticket, corpo de PR) é lido por quem usa o repo em português. As instruções continuam em inglês. Fora dos templates, só mudaram as referências aos títulos (os subtítulos da seção "Sections" do pr e o "Bloqueado por" do passo 5 do to-tickets), para baterem com os templates.
+3. **Saídas em PT-BR** em to-spec, to-tickets, pr e setup: o que essas skills produzem (spec, ticket, corpo de PR) é lido por quem usa o repo em português. As instruções continuam em inglês. Fora dos templates, só mudaram as referências aos títulos (os subtítulos da seção "Sections" do pr e o "Bloqueado por" do passo 5 do to-tickets), para baterem com os templates.
    - to-spec: títulos da spec em PT-BR (Problema, Solução, Histórias de usuário, Decisões de implementação, Decisões de teste, Fora do escopo, Notas) e histórias no formato "Como <ator>, quero <funcionalidade>, para que <benefício>";
-   - to-tickets: títulos do ticket em PT-BR, na issue e no arquivo local (Pai, O que construir, Critérios de aceite, Bloqueado por), e "Nenhum (pode começar já)" para ticket sem bloqueio; no arquivo local, o rótulo `Status` ficou como está, porque o valor é uma label de triagem;
+   - to-tickets: títulos do ticket em PT-BR, na issue e no arquivo local (Pai, O que construir, Critérios de aceite, Bloqueado por), e "Nenhum (pode começar já)" para ticket sem bloqueio; o template do arquivo local ganhou os campos Pai e Critérios de aceite, que o upstream não tem; no arquivo local, o rótulo `Status` ficou como está, porque o valor é uma label de triagem;
    - pr: títulos do corpo em PT-BR (Resumo, Evidência, Risco do merge, com Antes/Depois, Porta e Raio de impacto);
+   - setup: nos templates de issue tracker do GitHub e do GitLab, a linha de bloqueio usada quando não há dependência nativa virou `Bloqueado por: #<n>, #<n>`, para bater com o ticket do to-tickets;
    - nas três, uma instrução pede o conteúdo em PT-BR, mantendo os títulos exatamente como no template.

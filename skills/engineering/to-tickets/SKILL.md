@@ -72,14 +72,18 @@ Write each ticket in Brazilian Portuguese (PT-BR): keep the template's headings 
 
 # <NN>: <Título do ticket>
 
+**Pai:** a reference to the source spec or parent issue (omit this line if there is none).
+
 **O que construir:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
 
 **Bloqueado por:** the numbers/titles of the tickets that gate this one, or "Nenhum (pode começar já)".
 
 **Status:** ready-for-agent
 
-- [ ] Critério de aceite 1
-- [ ] Critério de aceite 2
+**Critérios de aceite:**
+
+- [ ] Critério 1
+- [ ] Critério 2
 
 </local-ticket-template>
 
