@@ -194,7 +194,11 @@ def main(argv: list[str]) -> int:
         files = [f for f in files if f != TERMS_FILE]
     skills = [load_skill(root, path) for path in manifest_paths(root)]
     terms = forbidden_terms(root)
-    if not terms:
+    if not terms and os.environ.get("GITHUB_EVENT_NAME") == "push":
+        # No push na main a checagem de termos é a rede de segurança dos PRs de
+        # fork, que rodam sem o secret: sem lista ali, ninguém ficaria sabendo.
+        errors.append("lista de termos proibidos vazia no push; confira o secret FORBIDDEN_TERMS")
+    elif not terms:
         print(f"aviso: lista de termos proibidos vazia; defina FORBIDDEN_TERMS ou crie {TERMS_FILE}. "
               "A checagem de termos foi pulada.")
     errors += (check_manifest(skills, files) + check_readme(root, skills)

@@ -39,11 +39,13 @@ def git_add_all(root: Path) -> None:
     subprocess.run(["git", "-C", str(root), "add", "-A"], check=True)
 
 
-def run(root: Path, terms: str | None = "acme-corp\n"):
+def run(root: Path, terms: str | None = "acme-corp\n", event: str | None = None):
     git_add_all(root)
-    env = {k: v for k, v in os.environ.items() if k != "FORBIDDEN_TERMS"}
+    env = {k: v for k, v in os.environ.items() if k not in ("FORBIDDEN_TERMS", "GITHUB_EVENT_NAME")}
     if terms is not None:
         env["FORBIDDEN_TERMS"] = terms
+    if event is not None:
+        env["GITHUB_EVENT_NAME"] = event
     return subprocess.run([sys.executable, str(SCRIPT), str(root)],
                           capture_output=True, text=True, env=env)
 
@@ -117,6 +119,16 @@ class CheckTest(unittest.TestCase):
     def test_sem_lista_de_termos_avisa_e_passa(self):
         write(self.root, "docs/notas.md", "feito para a ACME-Corp\n")
         r = run(self.root, terms=None)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("aviso", (r.stdout + r.stderr).lower())
+
+    def test_sem_lista_de_termos_no_push_falha(self):
+        r = run(self.root, terms=None, event="push")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("FORBIDDEN_TERMS", r.stdout)
+
+    def test_sem_lista_de_termos_em_pr_avisa_e_passa(self):
+        r = run(self.root, terms=None, event="pull_request")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("aviso", (r.stdout + r.stderr).lower())
 
