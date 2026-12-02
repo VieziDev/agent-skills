@@ -19,6 +19,7 @@
   "skills": [
     "./skills/engineering/grill-with-docs",
     "./skills/engineering/domain-modeling",
+    "./skills/engineering/adr-backfill",
     "./skills/engineering/to-spec",
     "./skills/engineering/to-tickets",
     "./skills/engineering/implement",

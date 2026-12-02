@@ -14,13 +14,15 @@ Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
 That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.
 
+Write the ADR in Brazilian Portuguese (PT-BR), keeping the headings below exactly as given. Code, commands, paths, identifiers, and frontmatter keys and values stay as they are.
+
 ## Optional sections
 
 Only include these when they add genuine value. Most ADRs won't need them.
 
-- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`): useful when decisions are revisited
-- **Considered Options**: only when the rejected alternatives are worth remembering
-- **Consequences**: only when non-obvious downstream effects need to be called out
+- **Status** frontmatter (`status: proposed | accepted | deprecated | superseded by ADR-NNNN`): useful when decisions are revisited
+- `## Opções consideradas`: only when the rejected alternatives are worth remembering
+- `## Consequências`: only when non-obvious downstream effects need to be called out
 
 ## Numbering
 

@@ -36,7 +36,11 @@ OUTPUT_TEMPLATES = {
         "## Resumo", "## Evidência", "**Antes:**", "**Depois:**",
         "## Risco do merge", "**Porta:**", "**Raio de impacto:**",
     ],
-    "skills/engineering/setup/issue-tracker-github.md": ["Bloqueado por: #<n>, #<n>", "Parte de #<pai>"],
+    "skills/engineering/domain-modeling/ADR-FORMAT.md": ["## Opções consideradas", "## Consequências"],
+    "skills/engineering/adr-backfill/RETRO-ADR-FORMAT.md": [
+        "## Opções consideradas", "## Consequências", "**Evidência:**", "**Motivo:** não registrado",
+    ],
+    "skills/engineering/setup/issue-tracker-github.md":["Bloqueado por: #<n>, #<n>", "Parte de #<pai>"],
     "skills/engineering/setup/issue-tracker-gitlab.md": ["Bloqueado por: #<n>, #<n>"],
 }
 
