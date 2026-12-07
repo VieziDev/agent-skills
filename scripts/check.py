@@ -19,6 +19,27 @@ TERMS_FILE = ".forbidden-terms"
 UPSTREAM_SECTION = "## Skills incluídas"
 MASK = "***"
 
+# Trechos que os templates de saída precisam manter em PT-BR (alteração 3 do
+# UPSTREAM.md). Uma atualização vinda do upstream que traga de volta o texto em
+# inglês quebra aqui. Arquivo que não existe é ignorado.
+OUTPUT_TEMPLATES = {
+    "skills/engineering/to-spec/SKILL.md": [
+        "## Problema", "## Solução", "## Histórias de usuário",
+        "Como <ator>, quero <funcionalidade>, para que <benefício>",
+        "## Decisões de implementação", "## Decisões de teste", "## Fora do escopo", "## Notas",
+    ],
+    "skills/engineering/to-tickets/SKILL.md": [
+        "**Pai:**", "**O que construir:**", "**Bloqueado por:**", "**Critérios de aceite:**",
+        "## Pai", "## O que construir", "## Critérios de aceite", "## Bloqueado por",
+    ],
+    "skills/engineering/pr/SKILL.md": [
+        "## Resumo", "## Evidência", "**Antes:**", "**Depois:**",
+        "## Risco do merge", "**Porta:**", "**Raio de impacto:**",
+    ],
+    "skills/engineering/setup/issue-tracker-github.md": ["Bloqueado por: #<n>, #<n>", "Parte de #<pai>"],
+    "skills/engineering/setup/issue-tracker-gitlab.md": ["Bloqueado por: #<n>, #<n>"],
+}
+
 
 @dataclass
 class Skill:
@@ -147,6 +168,17 @@ def check_upstream(root: Path, skills: list[Skill]) -> list[str]:
             for skill in skills if skill.folder not in rows]
 
 
+def check_output_templates(root: Path, files: list[str]) -> list[str]:
+    errors = []
+    for path, required in OUTPUT_TEMPLATES.items():
+        if path not in files:
+            continue
+        text = (root / path).read_text(encoding="utf-8")
+        errors += [f"{path}: template de saída sem '{s}' (as saídas ficam em PT-BR)"
+                   for s in required if s not in text]
+    return errors
+
+
 def forbidden_terms(root: Path) -> list[str]:
     text = os.environ.get("FORBIDDEN_TERMS") or None
     if text is None and (root / TERMS_FILE).is_file():
@@ -203,6 +235,7 @@ def main(argv: list[str]) -> int:
               "A checagem de termos foi pulada.")
     errors += (check_manifest(skills, files) + check_readme(root, skills)
                + check_user_only(skills) + check_upstream(root, skills)
+               + check_output_templates(root, files)
                + check_forbidden(root, files, terms))
     # Toda mensagem passa pela máscara: caminhos e nomes de skill também podem
     # trazer um termo, e o log do CI é público.
