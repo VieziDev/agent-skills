@@ -60,7 +60,7 @@ PR_PT = ("## Resumo\n## Evidência\n- **Antes:** x\n  **Depois:** x\n## Risco do
 ADR_PT = "## Opções consideradas\n## Consequências\n"
 
 
-RETRO_ADR_PT = ADR_PT + "**Evidência:** x\n**Motivo:** não registrado.\n"
+RETRO_ADR_PT = ADR_PT + "**Evidência:** x\n**Motivo:** não registrado.\n**Registrada em:** x\n"
 
 
 def git_add_all(root: Path) -> None:
@@ -286,6 +286,13 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("skills/engineering/adr-backfill/RETRO-ADR-FORMAT.md", r.stdout)
         self.assertIn("**Evidência:**", r.stdout)
+
+    def test_marca_de_adr_retroativa_sem_frontmatter_em_ingles_falha(self):
+        write(self.root, "skills/engineering/adr-backfill/RETRO-ADR-FORMAT.md",
+              RETRO_ADR_PT.replace("**Registrada em:**", "**Recorded:**"))
+        r = run(self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("**Registrada em:**", r.stdout)
 
     def test_upstream_so_conta_a_tabela_de_skills(self):
         write(self.root, "UPSTREAM.md",

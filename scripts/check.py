@@ -39,8 +39,9 @@ OUTPUT_TEMPLATES = {
     "skills/engineering/domain-modeling/ADR-FORMAT.md": ["## Opções consideradas", "## Consequências"],
     "skills/engineering/adr-backfill/RETRO-ADR-FORMAT.md": [
         "## Opções consideradas", "## Consequências", "**Evidência:**", "**Motivo:** não registrado",
+        "**Registrada em:**",
     ],
-    "skills/engineering/setup/issue-tracker-github.md":["Bloqueado por: #<n>, #<n>", "Parte de #<pai>"],
+    "skills/engineering/setup/issue-tracker-github.md": ["Bloqueado por: #<n>, #<n>", "Parte de #<pai>"],
     "skills/engineering/setup/issue-tracker-gitlab.md": ["Bloqueado por: #<n>, #<n>"],
 }
 

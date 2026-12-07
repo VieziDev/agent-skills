@@ -14,7 +14,7 @@ The optional argument is a path or area that limits the dig. Without one, dig th
 
 ## 1. Locate
 
-- Read `docs/agents/domain.md` if it exists: it says where ADRs live, including multi-context layouts (system-wide decisions in the root `docs/adr/`, a context's decisions in that context's `docs/adr/`). Without it, ADRs go in `docs/adr/` at the root.
+- Read `docs/agents/domain.md` if it exists: it says where ADRs live, multi-context layouts included. Without it, ADRs go in `docs/adr/` at the root.
 - Find the ADRs the repo already has: `docs/adr/`, `doc/adr/` (adr-tools), `docs/decisions/` (MADR), or any other directory of numbered decision records. When they exist, their location, numbering and format win.
 - Read every existing ADR. A decision they already cover is not a candidate, so running this skill again adds nothing twice.
 - Read `docs/agents/issue-tracker.md` if it exists: its PRs and issues become an evidence source. Without it, evidence comes from git and files.
@@ -38,15 +38,13 @@ Done when every area in scope has been checked against all four sources.
 
 ## 3. Filter
 
-Keep a candidate only when all three hold:
+Keep a candidate only when it meets all three criteria in the `domain-modeling` skill's ADR format: load the skill and read it, examples of what qualifies included. When that skill isn't installed, the criteria are: hard to reverse, surprising without context, the result of a real trade-off.
 
-1. **Hard to reverse**: changing course later has a meaningful cost.
-2. **Surprising without context**: a future reader would ask "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives, and one was picked for specific reasons.
+Everything else is discarded, with the criterion it failed.
 
-Everything else is discarded, with the criterion it failed. For examples of what qualifies, load the `domain-modeling` skill and read its ADR format.
+The value is in a few ADRs someone actually reads. When more than 10 candidates pass, keep only those a newcomer would most likely "fix" by mistake, and tell the user you did. The ones that drop out join the discarded list.
 
-When more than 10 candidates pass, apply the criteria again more strictly and tell the user you did. The ones that drop out join the discarded list.
+Done when every candidate is either kept or discarded with a criterion, and at most 10 are kept or the user has been told why more remain.
 
 ## 4. Review the list
 
@@ -63,8 +61,10 @@ For the approved candidates whose evidence does not state the why, ask in a sing
 
 Skip this step when the evidence states the why for every approved candidate.
 
+Done when every approved candidate has a why from the evidence, a why from the user, or `**Motivo:** não registrado.`
+
 ## 6. Write
 
-Write each approved ADR in [RETRO-ADR-FORMAT.md](RETRO-ADR-FORMAT.md), numbered from the highest existing number plus one. When the repo already uses another format, write in that format and keep the retroactive fields (decision date, record date, evidence, `**Motivo:** não registrado.`) in whatever place it allows.
+Write each approved ADR in [RETRO-ADR-FORMAT.md](RETRO-ADR-FORMAT.md), numbered from the highest existing number plus one. When step 1 found another format, write in that format and carry the retroactive fields as [RETRO-ADR-FORMAT.md](RETRO-ADR-FORMAT.md) describes for formats without frontmatter.
 
 Finish with a summary: each file created, with its title. Leave the changes uncommitted for the user to review.

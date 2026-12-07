@@ -1,8 +1,8 @@
 # Retroactive ADR Format
 
-The base ADR format (from the `domain-modeling` skill) plus the fields only a retroactive ADR carries. Files are named `NNNN-slug.md`, numbered sequentially.
+A retroactive ADR is a base ADR plus four retroactive fields. The base format lives in the `domain-modeling` skill: load it and read its ADR format. When that skill isn't installed, use the minimal base at the end of this file.
 
-## Template
+## Retroactive fields
 
 ```md
 ---
@@ -18,12 +18,13 @@ recorded: {YYYY-MM-DD: today}
 **Evidência:** {the sources: commit hash, PR or issue number, file path}
 ```
 
-Write the ADR in Brazilian Portuguese (PT-BR), keeping the headings and labels exactly as given. Code, commands, paths, identifiers, and frontmatter keys and values stay as they are.
+- **`date`** is when the decision was made. When history doesn't reach the decision (a squashed import, a copied codebase), use the earliest commit where it appears and say so in the evidence.
+- **`recorded`** marks the ADR as retroactive: only retroactive ADRs carry it. In a format without frontmatter (adr-tools, MADR), carry the same mark as a line right below the title:
 
-## Fields
+  ```md
+  **Registrada em:** {YYYY-MM-DD} (retroativa)
+  ```
 
-- **`date`** is when the decision was made, not when it was recorded. When history doesn't reach the decision (a squashed import, a copied codebase), use the earliest commit where it appears and say so in the evidence.
-- **`recorded`** marks the ADR as retroactive: only retroactive ADRs carry it.
 - **`**Evidência:**`** lists every source the ADR rests on, so a reader can check it.
 - **Unknown why.** When neither the evidence nor the user gives the why, end the sentences at what was decided and add this line before the evidence:
 
@@ -31,9 +32,11 @@ Write the ADR in Brazilian Portuguese (PT-BR), keeping the headings and labels e
   **Motivo:** não registrado.
   ```
 
-## Optional sections
+Write the ADR in Brazilian Portuguese (PT-BR), keeping the headings and labels exactly as given. Code, commands, paths, identifiers, and frontmatter keys and values stay as they are.
 
-Only when they add genuine value:
+## Minimal base
 
-- `## Opções consideradas`: rejected alternatives worth remembering, including an option replaced earlier in history when the reason for the swap is known.
+Only when the `domain-modeling` skill isn't installed: the template above is the whole ADR, plus two optional sections, each only when it adds genuine value:
+
+- `## Opções consideradas`: rejected alternatives worth remembering.
 - `## Consequências`: non-obvious downstream effects.
