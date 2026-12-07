@@ -17,7 +17,7 @@ Este repo é um **subconjunto curado**, não um fork: só entram as skills que u
 | --- | --- | --- |
 | grill-with-docs | skills/engineering/grill-with-docs | sem alteração |
 | domain-modeling | skills/engineering/domain-modeling | alterada (4) |
-| adr-backfill | — | não vem do upstream |
+| adr-backfill | — | não vem do upstream (experimental) |
 | to-spec | skills/engineering/to-spec | alterada (1, 3) |
 | to-tickets | skills/engineering/to-tickets | alterada (1, 3) |
 | implement | skills/engineering/implement | sem alteração |

@@ -1,6 +1,6 @@
 ---
 name: adr-backfill
-description: "Record the architecture decisions an in-progress repo already made as ADRs: dig through code and history, filter the candidates, ask only for the missing whys, write the ADRs."
+description: "Experimental. Record the architecture decisions an in-progress repo already made as ADRs: dig through code and history, filter the candidates, ask only for the missing whys, write the ADRs."
 disable-model-invocation: true
 ---
 
