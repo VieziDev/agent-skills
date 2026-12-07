@@ -50,7 +50,7 @@ Depois de instalar, rode a skill `setup` no projeto (`/viezi:setup` no Claude Co
 
 ### Invocadas pelo usuário
 
-- [setup](skills/engineering/setup/SKILL.md): configura o projeto para as skills (`AGENTS.md` canônico, issue tracker e convenção de PR, labels de triagem, docs de domínio).
+- [setup](skills/engineering/setup/SKILL.md): configura o projeto para as skills (`AGENTS.md` canônico, issue tracker e convenção de PR, labels de triagem, docs de domínio, task tracker opcional).
 - [grill-me](skills/productivity/grill-me/SKILL.md): atalho para `grilling`.
 - [grill-with-docs](skills/engineering/grill-with-docs/SKILL.md): entrevista que afia um plano e já registra glossário e ADRs.
 - [to-spec](skills/engineering/to-spec/SKILL.md): transforma a conversa numa spec publicada no issue tracker.
