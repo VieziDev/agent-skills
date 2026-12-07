@@ -40,7 +40,7 @@ claude plugin validate .
   - toda skill do `plugin.json` existe, tem `name` igual à pasta, está no README e tem linha no `UPSTREAM.md`;
   - todo `SKILL.md` em `skills/` está no `plugin.json`;
   - as marcações de skill "só usuário" batem entre o `SKILL.md` e o `policy` do `agents/openai.yaml`;
-  - os templates de saída de `to-spec`, `to-tickets` e `pr`, e os de issue tracker do `setup`, mantêm os títulos e rótulos em PT-BR (lista em `OUTPUT_TEMPLATES`, no próprio script), para uma atualização vinda do upstream não trazer o inglês de volta;
+  - os templates de saída de `to-spec`, `to-tickets` e `pr`, os de issue tracker do `setup` e os de ADR da `domain-modeling` e da `adr-backfill`, mantêm os títulos e rótulos em PT-BR (lista em `OUTPUT_TEMPLATES`, no próprio script), para uma atualização vinda do upstream não trazer o inglês de volta;
   - nenhum termo da lista proibida aparece no conteúdo nem nos caminhos dos arquivos.
 - A checagem não sabe se uma skill foi alterada em relação ao upstream: manter o estado certo no `UPSTREAM.md` depende de revisão.
 - **A lista proibida nunca é versionada**, porque o repo é público e ela traria justamente os nomes a esconder. No CI ela vem do secret `FORBIDDEN_TERMS`; localmente, do arquivo `.forbidden-terms` na raiz (ignorado pelo git). Um termo por linha, `#` para comentário. Sem lista, a checagem de termos é pulada com um aviso, menos no push na `main`, onde lista vazia é erro. Se o `.forbidden-terms` estiver versionado, a checagem também dá erro.

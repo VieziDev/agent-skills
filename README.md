@@ -56,6 +56,7 @@ Depois de instalar, rode a skill `setup` no projeto (`/viezi:setup` no Claude Co
 - [to-spec](skills/engineering/to-spec/SKILL.md): transforma a conversa numa spec publicada no issue tracker.
 - [to-tickets](skills/engineering/to-tickets/SKILL.md): quebra uma spec em tickets verticais com bloqueios explícitos.
 - [implement](skills/engineering/implement/SKILL.md): implementa uma spec ou um conjunto de tickets.
+- [adr-backfill](skills/engineering/adr-backfill/SKILL.md) **(experimental)**: registra como ADRs as decisões que um repo em andamento já tomou, sem inventar o porquê. Validada até a revisão da lista num repo real; a escrita das ADRs ainda não foi verificada.
 - [handoff](skills/productivity/handoff/SKILL.md): compacta a conversa num documento para outro agente continuar.
 
 ### Invocadas pelo modelo (ou pelo usuário)

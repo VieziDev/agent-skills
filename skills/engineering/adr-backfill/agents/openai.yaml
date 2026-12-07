@@ -1,0 +1,5 @@
+interface:
+  display_name: "ADR Backfill"
+  short_description: "Experimental: record decisions an existing repo already made"
+policy:
+  allow_implicit_invocation: false
