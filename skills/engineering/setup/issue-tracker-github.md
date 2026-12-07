@@ -20,8 +20,6 @@ Infer the repo from `git remote -v`; `gh` does this automatically when run insid
 - **Title**: Conventional Commits (`<type>(<scope>): <description>`).
 - **Body**: closes its ticket with a `Closes #<ticket>` line, so merging the PR closes the issue.
 
-The `pr` skill reads this section when writing the PR.
-
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_

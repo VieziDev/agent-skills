@@ -12,15 +12,11 @@ If any of these files don't exist, **proceed silently**. Don't flag their absenc
 
 ## Existing docs
 
-_(Filled in by `setup` from what it found; drop this section if the project has none.)_
-
 Read the ones that touch the area you're about to work in:
 
 - `<path>`: <what it covers, e.g. "architecture overview" or "public HTTP API contract (OpenAPI)">
 
 ## External glossary
-
-_(Only when the project uses the glossary of another repo; drop this section otherwise.)_
 
 This project also uses the glossary of `<owner>/<repo>`. Fetch it remotely, without needing a local clone:
 

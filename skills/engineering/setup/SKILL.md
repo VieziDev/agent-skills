@@ -22,7 +22,7 @@ This is a prompt-driven skill, not a deterministic script. Explore, present what
 Look at the current repo to understand its starting state. Read whatever exists; don't assume:
 
 - `git remote -v` and `.git/config`: is this a GitHub or GitLab repo? Which one?
-- `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Does `CLAUDE.md` contain an `@AGENTS.md` import line? Does it have content of its own besides that line? Is there already an `## Agent skills` section in either file?
+- `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Does `CLAUDE.md` import `AGENTS.md` (an `@AGENTS.md` line, or a variant such as `@./AGENTS.md`)? Does it have content of its own besides that line? Is there already an `## Agent skills` section in either file?
 - `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root
 - `docs/adr/` and any `src/*/docs/adr/` directories
 - Architecture and contract docs the project already has: `ARCHITECTURE.md`, design or architecture notes under `docs/`, and contract files (OpenAPI/Swagger specs, `*.proto`, JSON Schema, GraphQL schemas, AsyncAPI specs). Note each path and a few words on what it covers.
@@ -39,7 +39,7 @@ Lead each section with the recommended answer so the user can accept it in a wor
 
 **Section A: Issue tracker.**
 
-> Explainer: The "issue tracker" is where issues live for this repo. Skills like `to-tickets`, `to-spec`, and `pr` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
+> Explainer: The "issue tracker" is where issues live for this repo. Skills like `to-tickets`, `to-spec`, and `code-review` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
 
 Default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the user prefers), offer:
 
@@ -50,7 +50,7 @@ Default posture: these skills were designed for GitHub. If a `git remote` points
 
 Record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: a user who wants external PRs in the triage queue can flip the flag in the file later.
 
-The GitHub and GitLab templates also carry the **pull request convention** (the PR body closes its ticket with `Closes #<ticket>`; the title follows Conventional Commits), which the `pr` skill reads. Keep it as in the template unless the user already has a different convention; then record theirs.
+The GitHub and GitLab templates also carry the **pull request convention**, for the `pr` skill to read. Write it as in the template.
 
 **Section B: Triage label vocabulary.** This section always runs: `to-spec` and `to-tickets` apply the `ready-for-agent` role whether or not a `triage` skill is installed. Ask exactly one question:
 
@@ -84,13 +84,13 @@ Let them edit before writing.
 | Starting state | What to do |
 | --- | --- |
 | Neither file exists | Create `AGENTS.md` with the block, and `CLAUDE.md` with exactly `@AGENTS.md`. Don't ask which to create. |
-| `CLAUDE.md` contains an `@AGENTS.md` line | Edit only `AGENTS.md` (create it if missing). Leave `CLAUDE.md` alone, even if it has other lines. |
-| `CLAUDE.md` has content of its own and no `@AGENTS.md` line | Propose migrating that content into `AGENTS.md` (merge after any existing `AGENTS.md` content, keeping its headings), show the result, and write only after the user confirms. Then reduce `CLAUDE.md` to `@AGENTS.md`. If the user declines the migration, add the `@AGENTS.md` line at the top of `CLAUDE.md` and leave the rest of it as is. |
+| `CLAUDE.md` imports `AGENTS.md` | Edit only `AGENTS.md` (create it if missing). Leave the rest of `CLAUDE.md` as is, even if it has other lines; the one exception is an old `## Agent skills` block, below. |
+| `CLAUDE.md` has content of its own and doesn't import `AGENTS.md` | Propose migrating that content into `AGENTS.md` (merge after any existing `AGENTS.md` content, keeping its headings), show the result, and write only after the user confirms. Then reduce `CLAUDE.md` to `@AGENTS.md`. If the user declines the migration, add the `@AGENTS.md` line at the top of `CLAUDE.md` and leave the rest of it as is. |
 | Only `AGENTS.md` exists | Edit `AGENTS.md`, and create `CLAUDE.md` with exactly `@AGENTS.md`. |
 
 When migrating, flag anything in `CLAUDE.md` that only Claude Code understands, such as `@path` imports of other files: other agents read them as literal text. Propose inlining the imported content or replacing the import with a plain "See `<path>`." line, and let the user pick.
 
-**The block.** Look for an existing `## Agent skills` section in both files. If one exists, update its contents in place rather than appending a duplicate; if it sits in `CLAUDE.md` (an earlier run of this skill wrote it there), it moves to `AGENTS.md` with the rest of the migration. Don't overwrite user edits to the surrounding sections.
+**The block.** Look for an existing `## Agent skills` section in both files. If one exists in `AGENTS.md`, update its contents in place rather than appending a duplicate. If one sits in `CLAUDE.md` (an earlier run of this skill wrote it there), it always moves to `AGENTS.md`, in every case of the table above: show the move with the rest of the draft, then remove it from `CLAUDE.md`, so the block ends up in exactly one file. Don't overwrite user edits to the surrounding sections.
 
 ```markdown
 ## Agent skills
@@ -108,7 +108,7 @@ When migrating, flag anything in `CLAUDE.md` that only Claude Code understands, 
 [one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
 ```
 
-**The labels.** On GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`). Skip the ones that already exist; never recreate or rename them. On a local or other tracker, create nothing: `triage-labels.md` still records the role strings, which the local tracker writes in its `Status:` lines.
+**The labels.** On GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`). Leave the ones that already exist as they are. On a local or other tracker, create nothing: `triage-labels.md` still records the role strings, which the local tracker writes in its `Status:` lines.
 
 **The docs files.** Write them using the seed templates in this skill folder as a starting point. When a file already exists, update it in place: keep the user's edits (overridden label strings, a flipped flag, extra notes) and change only what this run decided.
 
@@ -116,7 +116,7 @@ When migrating, flag anything in `CLAUDE.md` that only Claude Code understands, 
 - [issue-tracker-gitlab.md](./issue-tracker-gitlab.md): GitLab issue tracker
 - [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
 - [triage-labels.md](./triage-labels.md): label mapping
-- [domain.md](./domain.md): domain doc consumer rules, layout, existing docs, and external glossary
+- [domain.md](./domain.md): domain doc consumer rules, layout, existing docs, and external glossary. Fill "Existing docs" with the list confirmed in Section C, and "External glossary" with the repo and fetch command; drop each section when it has nothing to hold.
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
 

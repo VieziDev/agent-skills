@@ -20,8 +20,6 @@ Infer the repo from `git remote -v`; `glab` does this automatically when run ins
 - **Title**: Conventional Commits (`<type>(<scope>): <description>`).
 - **Description**: closes its ticket with a `Closes #<ticket>` line, so merging the MR into the default branch closes the issue.
 
-The `pr` skill reads this section when writing the MR.
-
 ## Merge requests as a triage surface
 
 **MRs as a request surface: no.** _(Set to `yes` if this repo treats external merge requests as feature requests; `/triage` reads this flag.)_
