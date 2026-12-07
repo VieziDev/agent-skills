@@ -15,7 +15,7 @@ _Evite_: gerenciador de tarefas, board
 **Task**:
 Uma unidade de trabalho no **Task tracker**: o "o quê e quando". Uma **Spec** aponta para exatamente uma Task; uma Task de roadmap grande pode ter várias Specs.
 
-**Papel de status**:
+**Status role**:
 Um dos quatro papéis canônicos de status de uma **Task** (`a-fazer`, `em-andamento`, `em-revisao`, `concluido`). As skills falam sempre no papel, nunca no nome real do status; cada papel corresponde a um status real via `docs/agents/task-tracker.md`. Nenhuma skill aplica `concluido`.
 _Evite_: status (sozinho, quando o que se quer dizer é o papel)
 
@@ -38,7 +38,7 @@ Um dos cinco papéis canônicos de triagem (`needs-triage`, `needs-info`, `ready
 - Um **Issue tracker** guarda muitas **Issues**
 - Uma **Spec** tem muitos **Tickets** e aponta para uma **Task**
 - Uma **Issue** carrega no máximo um **Triage role** por vez
-- Uma **Task** está em um **Papel de status** por vez
+- Uma **Task** está em um **Status role** por vez
 
 ## Ambiguidades resolvidas
 

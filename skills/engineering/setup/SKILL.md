@@ -70,7 +70,7 @@ If `docs/agents/triage-labels.md` already exists, propose its current mapping in
 
 **Section D: Task tracker.** Ask exactly one question:
 
-> Does this project track its Tasks in a task tracker, separate from the issue tracker? (recommended: **no**; **yes, keep it** when `docs/agents/task-tracker.md` already exists)
+> Does this project track its Tasks in a task tracker, separate from the issue tracker? If so, which one? (recommended: **no**; **keep the current one** when `docs/agents/task-tracker.md` already exists)
 
 - **No**: skip the rest of this section. Write no file and add no `### Task tracker` sub-block. If `docs/agents/task-tracker.md` already exists, ask before deleting it; never delete it silently.
 - **A tool other than ClickUp**: say only ClickUp is supported for now and skip, as for **no**.
@@ -78,8 +78,8 @@ If `docs/agents/triage-labels.md` already exists, propose its current mapping in
 
 With the ClickUp MCP tools available, discover instead of asking for IDs:
 
-1. List the spaces and their lists (e.g. `clickup_get_workspace_hierarchy`) and ask which space and which default list this project uses.
-2. Read the default list's statuses (e.g. `clickup_get_list`, which returns the configured statuses). Propose which real status fills each role (`a-fazer`, `em-andamento`, `em-revisao`, `concluido`) and let the user correct it. A role with no matching status stays a gap.
+1. List the spaces and their lists (e.g. `clickup_get_workspace_hierarchy`), and record the workspace too. Ask which space and which default list this project uses, and whether its Tasks also live in other lists.
+2. Read the statuses of the default list (e.g. `clickup_get_list`, which returns the configured statuses). Propose which real status fills each status role (the table in the template) and let the user correct it. A role with no matching status stays a gap. Repeat for each other list whose statuses differ, as its own table.
 3. Read the custom fields of the list and its space (e.g. `clickup_get_custom_fields`), and ask which ones the skills should fill, and when.
 
 Without the MCP tools, fill what the user can tell you in one answer and mark everything else as a gap, with `TODO(setup): <what goes here>` in place of the value. Never invent an ID or a status name.

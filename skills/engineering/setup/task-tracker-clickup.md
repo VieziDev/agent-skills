@@ -2,7 +2,7 @@
 
 Product, roadmap and deadlines for this repo live as **Tasks** in ClickUp, separate from the issue tracker (see `issue-tracker.md`). Skills read this file to find the Task that a Spec points to, to move it between status roles, and to create or start Tasks in this project's format.
 
-A `TODO(setup): ...` marker is a gap the user hasn't filled. A skill that needs a value marked this way treats it as unknown: it prints the manual action for the user instead of guessing.
+A `TODO(setup): ...` marker is a gap the user hasn't filled. A skill that needs an ID or a status marked this way treats it as unknown: it prints the manual action for the user instead of guessing. A gap in the description format means the project has none: write a plain description and keep what is already there.
 
 ## Location
 
@@ -14,7 +14,7 @@ A `TODO(setup): ...` marker is a gap the user hasn't filled. A skill that needs 
 
 ## Status roles
 
-The skills speak in status roles, never in real status names. This table maps each role to the status string in the default list. Status names are case-sensitive.
+The skills speak in status roles, never in real status names. This table maps each role to the status string in the default list. Before moving a Task, check which list it is in, and use that list's table when it has one. Status names are case-sensitive.
 
 | Role | Status in our ClickUp | Meaning |
 | --- | --- | --- |
