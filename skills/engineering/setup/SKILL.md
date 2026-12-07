@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Configure this repo for the engineering skills: make AGENTS.md the canonical agent file, set up its issue tracker and PR convention, triage labels, and domain docs. Run once before first use of the other engineering skills; re-run to update."
+description: "Configure this repo for the engineering skills: make AGENTS.md the canonical agent file, set up its issue tracker and PR convention, triage labels, domain docs, and optional task tracker. Run once before first use of the other engineering skills; re-run to update."
 disable-model-invocation: true
 ---
 
@@ -12,6 +12,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 - **Issue tracker**: where issues live (GitHub by default; GitLab and local markdown are also supported out of the box), plus the PR convention
 - **Triage labels**: the strings used for the five canonical triage roles, created on the tracker when missing
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, the docs the project already has, and the consumer rules for reading them
+- **Task tracker** (optional): where the project's Tasks live (ClickUp), the map from status roles to real status names, and the rules that link Tasks to Issues
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write. Running it again updates what exists; it never duplicates.
 
@@ -26,7 +27,8 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root
 - `docs/adr/` and any `src/*/docs/adr/` directories
 - Architecture and contract docs the project already has: `ARCHITECTURE.md`, design or architecture notes under `docs/`, and contract files (OpenAPI/Swagger specs, `*.proto`, JSON Schema, GraphQL schemas, AsyncAPI specs). Note each path and a few words on what it covers.
-- `docs/agents/`: does this skill's prior output already exist? If so, read it: re-running updates it.
+- `docs/agents/`: does this skill's prior output already exist? If so, read it: re-running updates it. Note whether `docs/agents/task-tracker.md` exists.
+- Whether ClickUp MCP tools are available in this session (tool names containing `clickup`; if your client loads tools on demand, search for them before concluding they're missing). This decides how Section D fills the task tracker file.
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - On GitHub or GitLab, the labels the tracker already has: `gh label list --limit 200` / `glab label list --per-page 100`. The default page size can hide existing labels.
 - Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
@@ -66,6 +68,24 @@ If `docs/agents/triage-labels.md` already exists, propose its current mapping in
 - **Existing docs.** List the architecture and contract docs exploration found, and ask the user to confirm or trim the list. They go into `docs/agents/domain.md` so agents read them before exploring. Found nothing: skip the question and leave the section out.
 - **External glossary.** Ask one question: does this project use the glossary of another repo (e.g. a shared contract or platform repo)? (recommended: **no**). On yes, record the repo and the command to fetch the glossary remotely, since not everyone has the repos cloned side by side. On GitHub: `gh api -H "Accept: application/vnd.github.raw" repos/<owner>/<repo>/contents/<path>/GLOSSARY.md`. On another host, ask the user for the command.
 
+**Section D: Task tracker.** Ask exactly one question:
+
+> Does this project track its Tasks in a task tracker, separate from the issue tracker? If so, which one? (recommended: **no**; **keep the current one** when `docs/agents/task-tracker.md` already exists)
+
+- **No**: skip the rest of this section. Write no file and add no `### Task tracker` sub-block. If `docs/agents/task-tracker.md` already exists, ask before deleting it; never delete it silently.
+- **A tool other than ClickUp**: say only ClickUp is supported for now and skip, as for **no**.
+- **ClickUp**: build `docs/agents/task-tracker.md` from [task-tracker-clickup.md](./task-tracker-clickup.md). When the file already exists, start from it and keep the user's values; ask only about what changed.
+
+With the ClickUp MCP tools available, discover instead of asking for IDs:
+
+1. List the spaces and their lists (e.g. `clickup_get_workspace_hierarchy`), and record the workspace too. Ask which space and which default list this project uses, and whether its Tasks also live in other lists.
+2. Read the statuses of the default list (e.g. `clickup_get_list`, which returns the configured statuses). Propose which real status fills each status role (the table in the template) and let the user correct it. A role with no matching status stays a gap. Repeat for each other list whose statuses differ, as its own table.
+3. Read the custom fields of the list and its space (e.g. `clickup_get_custom_fields`), and ask which ones the skills should fill, and when.
+
+Without the MCP tools, fill what the user can tell you in one answer and mark everything else as a gap, with `TODO(setup): <what goes here>` in place of the value. Never invent an ID or a status name.
+
+Either way, ask the user for the two rules the tools can't discover: the Task description format (if they have none, leave it as a gap) and the owner repo for Specs that span repos (recommended: **the repo that owns the contract**; for a single-repo project, write "single repo: this one").
+
 ### 3. Confirm and edit
 
 Show the user a draft of:
@@ -73,6 +93,7 @@ Show the user a draft of:
 - What happens to `AGENTS.md` and `CLAUDE.md` (see step 4), including the full migration when `CLAUDE.md` has content of its own
 - The `## Agent skills` block
 - The contents of `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`, and `docs/agents/domain.md`
+- The contents of `docs/agents/task-tracker.md`, when Section D chose ClickUp, with its gaps visible
 - The labels to create on the tracker (only the missing ones)
 
 Let them edit before writing.
@@ -106,7 +127,13 @@ When migrating, flag anything in `CLAUDE.md` that only Claude Code understands, 
 ### Domain docs
 
 [one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
+
+### Task tracker
+
+[one-line summary: tool, space, and default list]. See `docs/agents/task-tracker.md`.
 ```
+
+Include the `### Task tracker` sub-block only when `docs/agents/task-tracker.md` is written; remove it if the user dropped the task tracker on this run.
 
 **The labels.** On GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`). Leave the ones that already exist as they are. On a local or other tracker, create nothing: `triage-labels.md` still records the role strings, which the local tracker writes in its `Status:` lines.
 
@@ -116,10 +143,11 @@ When migrating, flag anything in `CLAUDE.md` that only Claude Code understands, 
 - [issue-tracker-gitlab.md](./issue-tracker-gitlab.md): GitLab issue tracker
 - [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
 - [triage-labels.md](./triage-labels.md): label mapping
+- [task-tracker-clickup.md](./task-tracker-clickup.md): ClickUp task tracker (only when Section D chose it)
 - [domain.md](./domain.md): domain doc consumer rules, layout, existing docs, and external glossary. Fill "Existing docs" with the list confirmed in Section C, and "External glossary" with the repo and fetch command; drop each section when it has nothing to hold.
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
 
 ### 5. Done
 
-Tell the user the setup is complete and which engineering skills will now read from these files. Mention they can edit `docs/agents/*.md` directly later, and that re-running this skill updates the existing files and block instead of duplicating them.
+Tell the user the setup is complete and which engineering skills will now read from these files. If `task-tracker.md` has gaps, list them so the user can fill them. Mention they can edit `docs/agents/*.md` directly later, and that re-running this skill updates the existing files and block instead of duplicating them.
