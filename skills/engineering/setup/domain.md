@@ -10,6 +10,22 @@ How the engineering skills should consume this repo's domain documentation when 
 
 If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs`) creates them lazily when terms or decisions actually get resolved.
 
+## Existing docs
+
+Read the ones that touch the area you're about to work in:
+
+- `<path>`: <what it covers, e.g. "architecture overview" or "public HTTP API contract (OpenAPI)">
+
+## External glossary
+
+This project also uses the glossary of `<owner>/<repo>`. Fetch it remotely, without needing a local clone:
+
+```
+<fetch command, e.g. gh api -H "Accept: application/vnd.github.raw" repos/<owner>/<repo>/contents/GLOSSARY.md>
+```
+
+Its terms carry the same weight as the local `GLOSSARY.md`. If the command fails (no access, no network), proceed without it.
+
 ## File structure
 
 Single-context repo (most repos):
